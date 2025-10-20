@@ -1,0 +1,206 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rarmc/react-multi-carousel",
+  "version": "1.0.0",
+  "title": "React Multi Carousel",
+  "category": "widgets",
+  "description": "Short description of the React Multi Carousel",
+  "keywords": ["React Multi Carousel"],
+  "textdomain": "react-multi-carousel",
+  "attributes": {
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+
+    "theme": {
+      "type": "string",
+      "default": "theme1"
+    },
+
+    "purposeType": {
+      "type": "string",
+      "default": "default"
+    },
+
+    "carouselSettings": {
+      "type": "object",
+      "default": {
+        "infinite": true,
+        "autoPlay": true,
+        "autoPlaySpeed": 2500,
+        "showDots": true,
+        "showArrows": true,
+        "keyBoardControl": true
+      }
+    },
+
+    "responsive": {
+      "type": "object",
+      "default": {
+        "superLargeDesktop": {
+          "breakpoint": { "max": 4000, "min": 3000 },
+          "items": 5
+        },
+        "desktop": { "breakpoint": { "max": 3000, "min": 1024 }, "items": 3 },
+        "tablet": { "breakpoint": { "max": 1024, "min": 640 }, "items": 2 },
+        "mobile": { "breakpoint": { "max": 640, "min": 0 }, "items": 1 }
+      }
+    },
+
+    "carouselItems": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Card Heading One",
+          "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+          "img": "https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L3Jhd3BpeGVsb2ZmaWNlMl9kaWdpdGFsX3BhaW50X21pbmltYWxfaWxsdXN0cmF0aW9uX29mX2NsZWFuX2p1bl8wNzUzYTY0ZC03ZDYxLTRjZjItYmI4YS0wNGMzMjFhYjViYzBfMS5wbmc.png"
+        },
+        {
+          "title": "Card Heading Two",
+          "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+          "img": "https://t3.ftcdn.net/jpg/05/56/20/56/360_F_556205618_JFZecb6W1t7pULcn5dRaa6D2yVuRNsry.jpg"
+        },
+        {
+          "title": "Card Heading Three",
+          "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+          "img": "https://as2.ftcdn.net/jpg/08/04/79/69/1000_F_804796931_5enQtPf0Sdc3sMyEnGat6ylLsn1JTuni.jpg"
+        },
+        {
+          "title": "Card Heading Four",
+          "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+          "img": "https://png.pngtree.com/png-vector/20201128/ourmid/pngtree-garden-png-image_2390946.jpg"
+        }
+      ]
+    },
+    "styles": {
+      "type": "object",
+      "default": {
+        "container": {
+          "bg": {
+            "color": ""
+          },
+          "padding": {
+            "desktop": {
+              "top": "48px",
+              "right": "16px",
+              "bottom": "48px",
+              "left": "16px"
+            },
+            "tablet": {
+              "top": "32px",
+              "right": "24px",
+              "bottom": "32px",
+              "left": "24px"
+            },
+            "mobile": {
+              "top": "24px",
+              "right": "16px",
+              "bottom": "24px",
+              "left": "16px"
+            }
+          },
+          "radius": {
+            "top": "10px",
+            "right": "10px",
+            "bottom": "10px",
+            "left": "10px"
+          }
+        },
+        "heading": {
+          "typo": {
+            "fontSize": {
+              "desktop": "1.875rem",
+              "tablet": "1.4rem",
+              "mobile": "1.4rem"
+            },
+            "fontWeight": 700,
+            "lineHeight": "1.6rem",
+            "letterSpacing": "normal"
+          },
+          "align": "center",
+          "color": "#000"
+        },
+        "card": {
+          "bg": {
+            "color": "#ddd"
+          },
+          "border": {
+            "width": "1px",
+            "style": "solid",
+            "color": "#004e754d",
+            "radius": "16px",
+            "side": "all"
+          },
+          "shadow": [
+            {
+              "hOffset": "0px",
+              "vOffset": "0px",
+              "blur": "10px",
+              "spread": "0px",
+              "color": "rgba(0, 0, 0, 0.2)",
+              "isInset": false
+            }
+          ],
+          "hoverShadow": [
+            {
+              "hOffset": "0px",
+              "vOffset": "0px",
+              "blur": "20px",
+              "spread": "0px",
+              "color": "rgba(0, 0, 0, 0.4)",
+              "isInset": false
+            }
+          ],
+          "img": {
+            "height": "100%",
+            "width": "100%"
+          },
+          "title": {
+            "typo": {
+              "fontSize": {
+                "desktop": "1.25rem",
+                "tablet": "1rem",
+                "mobile": "1rem"
+              },
+              "fontWeight": 600,
+              "lineHeight": "1.6rem",
+              "letterSpacing": "normal"
+            },
+            "color": "#000"
+          },
+          "desc": {
+            "typo": {
+              "fontSize": {
+                "desktop": "1rem",
+                "tablet": "0.8rem",
+                "mobile": "0.8rem"
+              },
+              "fontWeight": 400,
+              "lineHeight": "1.6rem",
+              "letterSpacing": "normal"
+            },
+            "color": "#000"
+          }
+        }
+      }
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": ["file:./index.js", "wp-api-request", "wp-api", "wp-utils"],
+  "editorStyle": "file:./index.css",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": ["file:./view.js", "wp-api-request", "wp-api", "wp-util"]
+}
