@@ -19,6 +19,7 @@ class rarmcCPT
 
 	function adminEnqueueScripts($hook)
 	{
+
 		if ('edit.php' === $hook) {
 			wp_enqueue_style('rarmc-admin-post', RARMC_DIR_URL . 'build/admin-post.css', [], RARMC_VERSION);
 

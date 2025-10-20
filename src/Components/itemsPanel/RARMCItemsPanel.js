@@ -27,7 +27,7 @@ const RARMCItemsPanel = ({ attributes, index, setAttributes }) => {
         }
       />
       <InlineMediaUpload
-        label="Banner"
+        label="Image"
         value={currentSlide?.img}
         onChange={(v) =>
           setAttributes({

@@ -30,11 +30,12 @@ const Slider = ({
     carouselItems = [],
     responsive = {},
     carouselSettings = {},
-    theme = "theme1",
+    theme,
   } = attributes || {};
 
   const isPremiumTheme = theme !== "theme1";
   const isShowPremiumOverlay = !isPremium && isPremiumTheme && !isEditor;
+  console.log(isShowPremiumOverlay);
   return (
     <div
       className={`react-multi-carousel-container ${
@@ -43,7 +44,7 @@ const Slider = ({
     >
       <h2 className="carousel-title">React Multi Carousel</h2>
 
-      {isShowPremiumOverlay && (
+      {/* {isShowPremiumOverlay && (
         <div className="rarmc-premium-overlay">
           <div className="rarmc-premium-overlay-content">
             <p>This theme is available in the Pro version.</p>
@@ -55,7 +56,7 @@ const Slider = ({
             </a>
           </div>
         </div>
-      )}
+      )} */}
 
       <div className="carousel-wrapper">
         <Carousel

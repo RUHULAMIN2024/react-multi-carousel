@@ -14,7 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
       <>
         <Style attributes={attributes} id={blockNameEl.id} />
 
-        <Slider attributes={attributes} />
+        <Slider
+          attributes={attributes}
+          // isPremium={isPremium}
+          isEditor={false}
+        />
       </>
     );
 

@@ -19,6 +19,9 @@ if (!class_exists('rarmcAdminMenu')) {
 
         public function adminEnqueueScripts($hook)
         {
+
+
+
             if ('rarmc_page_react-multi-carousel-help' === $hook) {
 
                 wp_enqueue_style('rarmc-admin-style', RARMC_DIR_URL . 'build/admin-dashboard.css', false, RARMC_VERSION);

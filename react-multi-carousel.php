@@ -22,9 +22,6 @@ if (!defined('ABSPATH')) {
 
 
 
-
-
-
 if (function_exists('rmc_fs')) {
 	// rmc_fs()->set_basename(true, __FILE__);
 

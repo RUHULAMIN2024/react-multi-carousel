@@ -21,13 +21,11 @@ const Style = ({ attributes, setAttributes, device }) => {
   const { container, heading, card } = styles;
   return (
     <>
-      {/* container  */}
       <PanelBody
         className="bPlPanelBody"
         title={__("Container", "react-multi-carousel")}
         initialOpen={false}
       >
-        {/* background  */}
         <Background
           label="Background"
           value={container?.bg}
@@ -39,7 +37,6 @@ const Style = ({ attributes, setAttributes, device }) => {
           defaults={"#0000"}
         />
 
-        {/* padding  */}
         <PanelRow>
           <Label>Padding</Label>
           <Device />
@@ -58,7 +55,6 @@ const Style = ({ attributes, setAttributes, device }) => {
             left: "16px",
           }}
         />
-        {/* Radius  */}
 
         <BoxControl
           label="Radius"
@@ -76,13 +72,11 @@ const Style = ({ attributes, setAttributes, device }) => {
           }}
         />
       </PanelBody>
-      {/* heading  */}
       <PanelBody
         className="bPlPanelBody"
         title={__("Heading", "react-multi-carousel")}
         initialOpen={false}
       >
-        {/* typo  */}
         <Typography
           label="Typography"
           value={heading?.typo}
@@ -103,13 +97,11 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
       </PanelBody>
 
-      {/* slide  */}
       <PanelBody
         className="bPlPanelBody"
-        title={__("Slide", "react-multi-carousel")}
+        title={__("Card", "react-multi-carousel")}
         initialOpen={false}
       >
-        {/* background  */}
         <Background
           label="Background"
           value={card?.bg}
@@ -119,8 +111,6 @@ const Style = ({ attributes, setAttributes, device }) => {
             });
           }}
         />
-
-        {/* border  */}
 
         <BorderControl
           label="Border"
@@ -132,7 +122,6 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
 
-        {/* box shadow  */}
         <ShadowControl
           label={__("Shadow", "react-multi-carousel")}
           value={card?.shadow}
@@ -143,7 +132,6 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
 
-        {/* hover box shadow  */}
         <ShadowControl
           label={__("Hover Shadow", "react-multi-carousel")}
           value={card?.hoverShadow}
@@ -154,8 +142,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
 
-        {/* image height */}
-        <UnitControl
+        {/* <UnitControl
           className="mt20"
           label="Image Height"
           value={card?.img?.height}
@@ -164,9 +151,7 @@ const Style = ({ attributes, setAttributes, device }) => {
               styles: updateData(styles, v, "card", "img", "height"),
             });
           }}
-        />
-
-        {/* title typo */}
+        /> */}
 
         <Typography
           label="Title Typo"
@@ -177,7 +162,6 @@ const Style = ({ attributes, setAttributes, device }) => {
             });
           }}
         />
-        {/* title color  */}
         <ColorControl
           label="Title Color"
           value={card?.title?.color}
@@ -188,8 +172,6 @@ const Style = ({ attributes, setAttributes, device }) => {
           }}
         />
 
-        {/* description typo */}
-
         <Typography
           label="Description Typo"
           value={card?.desc.typo}
@@ -199,7 +181,6 @@ const Style = ({ attributes, setAttributes, device }) => {
             });
           }}
         />
-        {/* desc color  */}
         <ColorControl
           label="Description Color"
           value={card?.desc?.color}

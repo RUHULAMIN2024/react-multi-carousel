@@ -61,38 +61,23 @@ const General = ({
 
       <PanelBody
         className="bPlPanelBody"
-        title={__("Options", "react-multi-carousel")}
+        title={__("Carousel Options", "react-multi-carousel")}
         initialOpen={false}
       >
-        <PanelRow>
-          <Label>{__("Items per view", "react-multi-carousel")}</Label>
-          <Device />
-        </PanelRow>
-
         <BControlPro
-          value={responsive?.[device]?.items}
-          onChange={(v) =>
+          className={"mt10"}
+          checked={carouselSettings?.autoPlay}
+          onChange={(val) =>
             setAttributes({
-              responsive: updateData(responsive, v, device, "items"),
+              carouselSettings: { ...carouselSettings, autoPlay: val },
             })
           }
-          min={1}
-          max={6}
-          Component={RangeControl}
+          label={__("Auto Play", "react-multi-carousel")}
+          Component={ToggleControl}
           {...premiumProps}
         />
 
-        <ToggleControl
-          label={__("Infinite Loop", "react-multi-carousel")}
-          checked={carouselSettings?.infinite}
-          onChange={(val) =>
-            setAttributes({
-              carouselSettings: { ...carouselSettings, infinite: val },
-            })
-          }
-        />
-
-        <ToggleControl
+        {/* <ToggleControl
           label={__("Auto Play", "react-multi-carousel")}
           checked={carouselSettings?.autoPlay}
           onChange={(val) =>
@@ -100,24 +85,10 @@ const General = ({
               carouselSettings: { ...carouselSettings, autoPlay: val },
             })
           }
-        />
+        /> */}
 
-        {carouselSettings?.autoPlay && (
-          <RangeControl
-            label={__("Auto Play Speed (ms)", "react-multi-carousel")}
-            value={carouselSettings?.autoPlaySpeed}
-            onChange={(val) =>
-              setAttributes({
-                carouselSettings: { ...carouselSettings, autoPlaySpeed: val },
-              })
-            }
-            min={1000}
-            max={8000}
-            step={500}
-          />
-        )}
-
-        <ToggleControl
+        <BControlPro
+          className={"mt10"}
           label={__("Show Dots", "react-multi-carousel")}
           checked={carouselSettings?.showDots}
           onChange={(val) =>
@@ -125,9 +96,22 @@ const General = ({
               carouselSettings: { ...carouselSettings, showDots: val },
             })
           }
+          Component={ToggleControl}
+          {...premiumProps}
         />
 
-        <ToggleControl
+        {/* <ToggleControl
+          label={__("Show Dots", "react-multi-carousel")}
+          checked={carouselSettings?.showDots}
+          onChange={(val) =>
+            setAttributes({
+              carouselSettings: { ...carouselSettings, showDots: val },
+            })
+          }
+        /> */}
+
+        <BControlPro
+          className={"mt10"}
           label={__("Show Arrows", "react-multi-carousel")}
           checked={carouselSettings?.showArrows}
           onChange={(val) =>
@@ -135,9 +119,22 @@ const General = ({
               carouselSettings: { ...carouselSettings, showArrows: val },
             })
           }
+          Component={ToggleControl}
+          {...premiumProps}
         />
 
-        <ToggleControl
+        {/* <ToggleControl
+          label={__("Show Arrows", "react-multi-carousel")}
+          checked={carouselSettings?.showArrows}
+          onChange={(val) =>
+            setAttributes({
+              carouselSettings: { ...carouselSettings, showArrows: val },
+            })
+          }
+        /> */}
+
+        <BControlPro
+          className={"mt10"}
           label={__("Keyboard Control", "react-multi-carousel")}
           checked={carouselSettings?.keyBoardControl}
           onChange={(val) =>
@@ -145,7 +142,19 @@ const General = ({
               carouselSettings: { ...carouselSettings, keyBoardControl: val },
             })
           }
+          Component={ToggleControl}
+          {...premiumProps}
         />
+
+        {/* <ToggleControl
+          label={__("Keyboard Control", "react-multi-carousel")}
+          checked={carouselSettings?.keyBoardControl}
+          onChange={(val) =>
+            setAttributes({
+              carouselSettings: { ...carouselSettings, keyBoardControl: val },
+            })
+          }
+        /> */}
       </PanelBody>
     </>
   );
