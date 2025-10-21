@@ -12,11 +12,11 @@ const Edit = (props) => {
     props;
 
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
-  // const isPremium = Boolean(rarmcPipeChecker ?? false);
-  const { isPremium, isLoading } = usePremiumInEditor(
-    "rarmcUtils",
-    "rarmcPremiumChecker"
-  );
+  const isPremium = window.rarmcIsPremium || false;
+  // const { isPremium, isLoading } = usePremiumInEditor(
+  //   "rarmcUtils",
+  //   "rarmcPremiumChecker"
+  // );
   return (
     <>
       <Settings

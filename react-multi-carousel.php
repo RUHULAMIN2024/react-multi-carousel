@@ -19,25 +19,16 @@ if (!defined('ABSPATH')) {
 }
 
 
-
-
-
 if (function_exists('rmc_fs')) {
-	// rmc_fs()->set_basename(true, __FILE__);
-
-	register_activation_hook(__FILE__, function () {
-		if (is_plugin_active('react-multi-carousel/react-multi-carousel.php')) {
-			deactivate_plugins('react-multi-carousel/react-multi-carousel.php');
-		}
-		if (is_plugin_active('react-multi-carousel-pro/react-multi-carousel.php')) {
-			deactivate_plugins('react-multi-carousel-pro/react-multi-carousel.php');
-		}
-	});
+	rmc_fs()->set_basename(true, __FILE__);
 } else {
+
+
 	define('RARMC_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.0');
 	define('RARMC_DIR_URL', plugin_dir_url(__FILE__));
 	define('RARMC_DIR_PATH', plugin_dir_path(__FILE__));
-	define('RARMC_HAS_PRO', file_exists(dirname(__FILE__) . '/freemius/start.php'));
+	// define('RARMC_HAS_PRO', file_exists(dirname(__FILE__) . '/freemius/start.php'));
+	define('RARMC_HAS_PRO', (plugin_basename(__FILE__) === 'react-multi-carousel-pro/react-multi-carousel.php'));
 
 
 
@@ -112,39 +103,8 @@ if (function_exists('rmc_fs')) {
 			{
 				add_action('init', [$this, 'onInit']);
 
-
-
-				add_action('wp_ajax_rarmcPremiumChecker', [$this, 'rarmcPremiumChecker']);
-				add_action('wp_ajax_nopriv_rarmcPremiumChecker', [$this, 'rarmcPremiumChecker']);
-				add_action('admin_init', [$this, 'registerSettings']);
-				add_action('rest_api_init', [$this, 'registerSettings']);
-			}
-
-
-			function rarmcPremiumChecker()
-			{
-				$nonce = sanitize_text_field(wp_unslash($_POST['_wpnonce'] ?? ''));
-
-				if (!wp_verify_nonce($nonce, 'wp_ajax')) {
-					wp_send_json_error('Invalid Request');
-				}
-
-				wp_send_json_success([
-					'isPipe' => rarmcIsPremium()
-				]);
-			}
-
-			function registerSettings()
-			{
-				register_setting('rarmcUtils', 'rarmcUtils', [
-					'show_in_rest' => [
-						'name' => 'rarmcUtils',
-						'schema' => ['type' => 'string']
-					],
-					'type' => 'string',
-					'default' => wp_json_encode(['nonce' => wp_create_nonce('wp_ajax')]),
-					'sanitize_callback' => 'sanitize_text_field'
-				]);
+				add_action('enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets']);
+				add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
 			}
 
 
@@ -152,6 +112,16 @@ if (function_exists('rmc_fs')) {
 			function onInit()
 			{
 				register_block_type(__DIR__ . '/build');
+			}
+
+			function enqueueBlockEditorAssets()
+			{
+				wp_add_inline_script('rarmc-react-multi-carousel-editor-script', 'window.rarmcIsPremium = ' . wp_json_encode(rarmcIsPremium()) . ';', 'before');
+			}
+
+			function enqueueBlockAssets()
+			{
+				wp_add_inline_script('rarmc-react-multi-carousel-view-script', 'window.rarmcIsPremium = ' . wp_json_encode(rarmcIsPremium()) . ';', 'before');
 			}
 		}
 

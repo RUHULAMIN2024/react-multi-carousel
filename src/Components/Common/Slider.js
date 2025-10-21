@@ -33,14 +33,10 @@ const Slider = ({
     theme,
   } = attributes || {};
 
-  const isPremiumTheme = theme !== "theme1";
-  const isShowPremiumOverlay = !isPremium && isPremiumTheme && !isEditor;
-  console.log(isShowPremiumOverlay);
+  
   return (
     <div
-      className={`react-multi-carousel-container ${
-        isShowPremiumOverlay ? "hasPremiumPadding" : ""
-      }`}
+      className={`react-multi-carousel-container`}
     >
       <h2 className="carousel-title">React Multi Carousel</h2>
 

@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   blockNameEls.forEach((blockNameEl) => {
     const attributes = JSON.parse(blockNameEl.dataset.attributes);
+    const isPremium = window.rarmcIsPremium || false;
 
     createRoot(blockNameEl).render(
       <>
@@ -16,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <Slider
           attributes={attributes}
-          // isPremium={isPremium}
+          isPremium={isPremium}
           isEditor={false}
         />
       </>

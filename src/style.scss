@@ -8,10 +8,10 @@ $primaryColor: #4527a4;
   }
 
   .react-multi-carousel-container {
-    &.hasPremiumPadding {
-      padding: 1rem !important;
-      border-radius: 10px;
-    }
+    // &.hasPremiumPadding {
+    //   padding: 1rem !important;
+    //   border-radius: 10px;
+    // }
     position: relative;
 
     .carousel-title {
@@ -59,8 +59,8 @@ $primaryColor: #4527a4;
       position: relative;
       overflow: hidden;
       transition: all 0.5s ease;
+      padding: 0 !important;
       z-index: 1;
-
       .card-image {
         overflow: hidden;
 
@@ -80,18 +80,18 @@ $primaryColor: #4527a4;
         padding: 1.5rem;
       }
 
-      .overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
-        opacity: 0;
-        transition: opacity 0.7s ease;
-        z-index: -1;
+      // .overlay {
+      //   position: absolute;
+      //   inset: 0;
+      //   background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+      //   opacity: 0;
+      //   transition: opacity 0.7s ease;
+      //   z-index: -1;
 
-        &:hover {
-          opacity: 1;
-        }
-      }
+      //   &:hover {
+      //     opacity: 1;
+      //   }
+      // }
     }
   }
 }
